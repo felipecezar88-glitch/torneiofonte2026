@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b3d24">
+<title>Torneio de Futebol da Igreja · Inscrição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     PALETA
+     ========================================================= */
+  :root{
+    --verde-escuro:#0b3d24;
+    --verde:#14612f;
+    --verde-claro:#1f8a45;
+    --gramado:#2fa85a;
+    --amarelo:#ffcc29;
+    --amarelo-escuro:#e6b000;
+    --branco:#ffffff;
+    --off:#f4f8f5;
+    --texto:#1b2a21;
+    --texto-suave:#5b6b61;
+    --borda:#d6e3da;
+    --erro:#d93636;
+    --raio:16px;
+    --sombra:0 10px 30px rgba(11,61,36,.15);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--texto);
+    background:var(--off);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* =========================================================
+     HERO / CABEÇALHO
+     ========================================================= */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    color:var(--branco);
+    padding:44px 20px 110px;
+    text-align:center;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 60px, transparent 60px 120px),
+      linear-gradient(160deg, var(--verde-escuro) 0%, var(--verde) 55%, var(--verde-claro) 100%);
+  }
+  /* linhas do campo */
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:50%;top:50%;
+    width:340px;height:340px;
+    transform:translate(-50%,-30%);
+    border:2px solid rgba(255,255,255,.10);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:calc(50% + 40px);
+    height:2px;
+    background:rgba(255,255,255,.10);
+    pointer-events:none;
+  }
+  .hero > *{position:relative;z-index:1}
+  .tag{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.2);
+    padding:6px 14px;border-radius:999px;
+    font-size:.8rem;font-weight:500;letter-spacing:.5px;
+    backdrop-filter:blur(4px);
+  }
+  .bola{
+    font-size:3.2rem;
+    display:block;
+    margin:18px auto 6px;
+    animation:quica 2.2s ease-in-out infinite;
+  }
+  @keyframes quica{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-12px) rotate(180deg)}
+  }
+  .hero h1{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-weight:400;
+    font-size:clamp(2.6rem,9vw,4.4rem);
+    line-height:.95;
+    letter-spacing:1.5px;
+  }
+  .hero h1 span{color:var(--amarelo)}
+  .hero p.sub{
+    margin:12px auto 0;
+    max-width:520px;
+    opacity:.9;
+    font-size:.98rem;
+  }
+
+  /* =========================================================
+     CARDS DE INFORMAÇÃO
+     ========================================================= */
+  .infos{
+    max-width:760px;
+    margin:-80px auto 0;
+    padding:0 16px;
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  .info{
+    background:var(--branco);
+    border-radius:var(--raio);
+    padding:16px 14px;
+    box-shadow:var(--sombra);
+    display:flex;align-items:center;gap:12px;
+    border-bottom:4px solid var(--gramado);
+  }
+  .info .ic{
+    flex:0 0 46px;height:46px;
+    display:grid;place-items:center;
+    border-radius:12px;
+    font-size:1.4rem;
+    background:#e8f5ec;
+  }
+  .info small{
+    display:block;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+    color:var(--texto-suave);
+    font-weight:600;
+  }
+  .info strong{
+    display:block;
+    font-size:1.15rem;
+    color:var(--verde-escuro);
+    line-height:1.2;
+  }
+  .info.destaque{border-bottom-color:var(--amarelo)}
+  .info.destaque .ic{background:#fff6d6}
+  .info.social{
+    grid-column:1 / -1;
+    background:linear-gradient(135deg,#fff9e3,#fff);
+    border-bottom-color:var(--amarelo);
+  }
+  .info.social strong{font-size:1rem}
+  .info.social p{font-size:.85rem;color:var(--texto-suave)}
+
+  /* =========================================================
+     FORMULÁRIO
+     ========================================================= */
+  main{
+    max-width:760px;
+    margin:24px auto 40px;
+    padding:0 16px;
+  }
+  .card{
+    background:var(--branco);
+    border-radius:20px;
+    box-shadow:var(--sombra);
+    padding:28px 22px;
+  }
+  .card h2{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-weight:400;
+    font-size:2rem;
+    letter-spacing:1px;
+    color:var(--verde-escuro);
+    display:flex;align-items:center;gap:10px;
+  }
+  .card .intro{color:var(--texto-suave);font-size:.9rem;margin:2px 0 22px}
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+  .campo{display:flex;flex-direction:column;gap:6px}
+  .campo label,.campo .rotulo{
+    font-weight:600;
+    font-size:.9rem;
+    color:var(--verde-escuro);
+  }
+  .campo label .req,.campo .rotulo .req{color:var(--erro)}
+  .campo input,.campo select{
+    width:100%;
+    font:inherit;
+    font-size:16px; /* evita zoom no iOS */
+    padding:13px 14px;
+    border:2px solid var(--borda);
+    border-radius:12px;
+    background:#fbfdfc;
+    color:var(--texto);
+    transition:border-color .2s, box-shadow .2s, background .2s;
+    -webkit-appearance:none;appearance:none;
+  }
+  .campo select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2314612f' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    padding-right:40px;
+    cursor:pointer;
+  }
+  .campo input:focus,.campo select:focus{
+    outline:none;
+    border-color:var(--gramado);
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(47,168,90,.15);
+  }
+  .campo.invalido input,.campo.invalido select{
+    border-color:var(--erro);
+    box-shadow:0 0 0 4px rgba(217,54,54,.10);
+  }
+  .campo .msg-erro{
+    display:none;
+    color:var(--erro);
+    font-size:.8rem;
+    font-weight:500;
+  }
+  .campo.invalido .msg-erro{display:block}
+  .com-sufixo{position:relative}
+  .com-sufixo input{padding-right:48px}
+  .com-sufixo .sufixo{
+    position:absolute;right:14px;top:50%;transform:translateY(-50%);
+    color:var(--texto-suave);font-weight:600;font-size:.9rem;pointer-events:none;
+  }
+  .dica{font-size:.78rem;color:var(--texto-suave)}
+
+  /* =========================================================
+     ESTRELAS
+     ========================================================= */
+  .estrelas-box{
+    border:2px solid var(--borda);
+    border-radius:14px;
+    padding:16px;
+    background:#fbfdfc;
+    transition:border-color .2s;
+  }
+  .campo.invalido .estrelas-box{border-color:var(--erro)}
+  .estrelas{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+  }
+  .estrela{
+    background:none;border:none;cursor:pointer;
+    font-size:2.6rem;
+    line-height:1;
+    color:#d5ddd8;
+    padding:4px;
+    transition:transform .15s, color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .estrela:hover{transform:scale(1.15)}
+  .estrela:focus-visible{outline:3px solid var(--gramado);border-radius:8px}
+  .estrela.ativa{color:var(--amarelo);text-shadow:0 2px 6px rgba(230,176,0,.35)}
+  .estrela.pulo{animation:pulo .35s ease}
+  @keyframes pulo{50%{transform:scale(1.35)}}
+  .nivel-texto{
+    text-align:center;
+    margin-top:8px;
+    font-weight:600;
+    color:var(--verde);
+    min-height:1.5em;
+  }
+  .legenda{
+    display:flex;justify-content:space-between;gap:10px;
+    margin-top:12px;padding-top:12px;
+    border-top:1px dashed var(--borda);
+    font-size:.78rem;color:var(--texto-suave);
+  }
+  .legenda span:last-child{text-align:right}
+  .legenda b{color:var(--verde-escuro)}
+
+  /* =========================================================
+     AVISO ANTES DO BOTÃO
+     ========================================================= */
+  .aviso{
+    margin-top:24px;
+    border-radius:16px;
+    overflow:hidden;
+    border:2px solid var(--amarelo);
+    background:#fffbea;
+  }
+  .aviso-top{
+    background:var(--amarelo);
+    color:var(--verde-escuro);
+    font-weight:700;
+    padding:10px 16px;
+    font-size:.9rem;
+    display:flex;align-items:center;gap:8px;
+  }
+  .aviso ul{list-style:none;padding:14px 16px;display:grid;gap:10px}
+  .aviso li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem}
+  .aviso li .ic{font-size:1.3rem;line-height:1.2}
+  .aviso li strong{color:var(--verde-escuro)}
+
+  /* =========================================================
+     BOTÃO
+     ========================================================= */
+  .btn{
+    width:100%;
+    margin-top:20px;
+    border:none;
+    cursor:pointer;
+    font:inherit;
+    font-weight:700;
+    font-size:1.05rem;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    padding:17px 20px;
+    border-radius:14px;
+    color:var(--verde-escuro);
+    background:linear-gradient(180deg,var(--amarelo),var(--amarelo-escuro));
+    box-shadow:0 8px 20px rgba(230,176,0,.35);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    transition:transform .15s, box-shadow .15s, opacity .2s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(230,176,0,.45)}
+  .btn:active{transform:translateY(0)}
+  .btn:disabled{opacity:.75;cursor:wait;transform:none}
+  .spinner{
+    width:20px;height:20px;
+    border:3px solid rgba(11,61,36,.25);
+    border-top-color:var(--verde-escuro);
+    border-radius:50%;
+    animation:gira .8s linear infinite;
+    display:none;
+  }
+  .btn.enviando .spinner{display:inline-block}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  .erro-envio{
+    display:none;
+    margin-top:14px;
+    padding:12px 14px;
+    border-radius:12px;
+    background:#fdecec;
+    color:var(--erro);
+    font-size:.88rem;
+    font-weight:500;
+  }
+  .erro-envio.show{display:block}
+
+  /* ---------- WhatsApp dos organizadores ---------- */
+  .contato{
+    max-width:760px;margin:0 auto 28px;padding:0 16px;
+  }
+  .contato-card{
+    background:var(--branco);
+    border-radius:20px;
+    box-shadow:var(--sombra);
+    padding:20px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .contato-card .ic{
+    flex:0 0 50px;height:50px;border-radius:14px;
+    display:grid;place-items:center;background:#e7f9ee;
+  }
+  .contato-card .txt{flex:1 1 200px}
+  .contato-card .txt strong{display:block;color:var(--verde-escuro)}
+  .contato-card .txt span{font-size:.88rem;color:var(--texto-suave)}
+  .btn-whats{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:#25d366;color:#fff;text-decoration:none;
+    font-weight:700;font-size:.95rem;
+    padding:12px 18px;border-radius:12px;
+    box-shadow:0 6px 16px rgba(37,211,102,.35);
+    transition:transform .15s;
+    flex:1 1 auto;
+  }
+  .btn-whats:hover{transform:translateY(-2px)}
+  .btn-whats svg,.whats-flutuante svg{width:22px;height:22px;fill:currentColor}
+  .whats-flutuante{
+    position:fixed;right:16px;bottom:16px;z-index:90;
+    width:58px;height:58px;border-radius:50%;
+    background:#25d366;color:#fff;
+    display:grid;place-items:center;
+    box-shadow:0 8px 22px rgba(0,0,0,.25);
+    transition:transform .15s;
+  }
+  .whats-flutuante:hover{transform:scale(1.08)}
+  .whats-flutuante svg{width:30px;height:30px}
+  .whats-modal{
+    display:block;text-align:center;margin-top:8px;
+    font-size:.88rem;font-weight:600;color:#128c4a;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--texto-suave);
+    font-size:.8rem;
+    padding:0 16px 96px; /* espaço para o botão flutuante do WhatsApp */
+  }
+
+  /* =========================================================
+     MODAL DE SUCESSO
+     ========================================================= */
+  .modal-fundo{
+    position:fixed;inset:0;
+    background:rgba(6,30,17,.65);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:flex-end;justify-content:center;
+    z-index:100;
+    opacity:0;pointer-events:none;
+    transition:opacity .25s;
+  }
+  .modal-fundo.aberto{opacity:1;pointer-events:auto}
+  .modal{
+    background:var(--branco);
+    width:100%;max-width:520px;
+    max-height:92vh;
+    overflow-y:auto;
+    border-radius:24px 24px 0 0;
+    transform:translateY(40px);
+    transition:transform .3s ease;
+  }
+  .modal-fundo.aberto .modal{transform:translateY(0)}
+  .modal-head{
+    background:linear-gradient(160deg,var(--verde-escuro),var(--verde-claro));
+    color:#fff;
+    text-align:center;
+    padding:28px 20px 24px;
+    position:relative;
+  }
+  .modal-head .check{
+    width:72px;height:72px;
+    margin:0 auto 10px;
+    border-radius:50%;
+    background:var(--amarelo);
+    color:var(--verde-escuro);
+    display:grid;place-items:center;
+    font-size:2.2rem;font-weight:700;
+    animation:pop .45s ease;
+    box-shadow:0 0 0 8px rgba(255,204,41,.2);
+  }
+  @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+  .modal-head h3{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-weight:400;
+    font-size:2.1rem;letter-spacing:1px;line-height:1;
+  }
+  .modal-head p{opacity:.92;font-size:.92rem;margin-top:6px}
+  .modal-corpo{padding:20px}
+  .ficha{
+    border:2px solid var(--borda);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .ficha-titulo{
+    background:#e8f5ec;
+    padding:10px 14px;
+    font-weight:700;
+    color:var(--verde-escuro);
+    font-size:.85rem;
+    text-transform:uppercase;letter-spacing:.8px;
+  }
+  .ficha dl{display:grid;grid-template-columns:auto 1fr}
+  .ficha dt,.ficha dd{padding:9px 14px;border-top:1px solid var(--borda);font-size:.9rem}
+  .ficha dt{color:var(--texto-suave);font-weight:500}
+  .ficha dd{text-align:right;font-weight:600;color:var(--texto);word-break:break-word}
+  .ficha dd .mini-estrelas{color:var(--amarelo-escuro);letter-spacing:2px}
+
+  .lembretes{display:grid;gap:10px;margin-top:16px}
+  .lembrete{
+    display:flex;gap:12px;align-items:flex-start;
+    padding:12px 14px;border-radius:14px;
+    font-size:.9rem;
+  }
+  .lembrete .ic{font-size:1.4rem;line-height:1.1}
+  .lembrete.data{background:#e8f5ec}
+  .lembrete.pag{background:#fff6d6}
+  .lembrete.ali{background:#eef4ff}
+  .lembrete strong{display:block;color:var(--verde-escuro)}
+  .aviso-demo{
+    margin-top:14px;
+    font-size:.78rem;
+    color:#8a5a00;
+    background:#fff3cd;
+    border-radius:10px;
+    padding:8px 12px;
+    display:none;
+  }
+  .aviso-demo.show{display:block}
+  /* ---------- Pagamento PIX ---------- */
+  .pix{
+    border:2px solid var(--amarelo);
+    border-radius:16px;
+    background:#fffbea;
+    padding:16px;
+    margin-bottom:16px;
+    text-align:center;
+  }
+  .pix h4{
+    font-family:'Bebas Neue',Impact,sans-serif;
+    font-weight:400;font-size:1.6rem;letter-spacing:1px;
+    color:var(--verde-escuro);line-height:1.1;
+  }
+  .pix .valor{font-size:.9rem;color:var(--texto-suave);margin-top:2px}
+  .pix .valor b{color:var(--verde-escuro);font-size:1.1rem}
+  .pix-qr{
+    width:200px;height:200px;max-width:100%;
+    margin:14px auto 10px;
+    background:#fff;border-radius:12px;padding:8px;
+    border:1px solid var(--borda);
+    display:block;
+  }
+  .pix-copia{
+    display:flex;gap:8px;margin-top:6px;
+  }
+  .pix-copia input{
+    flex:1;min-width:0;
+    font:inherit;font-size:.78rem;
+    padding:10px 12px;border-radius:10px;
+    border:2px solid var(--borda);background:#fff;color:var(--texto-suave);
+  }
+  .pix-copia button{
+    flex:0 0 auto;
+    border:none;border-radius:10px;cursor:pointer;
+    font:inherit;font-weight:700;font-size:.85rem;
+    padding:10px 14px;
+    background:var(--verde);color:#fff;
+  }
+  .pix-copia button.copiado{background:var(--gramado)}
+  .pix-link{display:inline-block;margin-top:10px;font-size:.85rem;color:var(--verde);font-weight:600}
+  .pix-status{
+    margin-top:14px;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    font-weight:600;font-size:.9rem;
+    padding:10px;border-radius:10px;
+    background:#fff;color:#8a5a00;
+  }
+  .pix-status .ponto{
+    width:10px;height:10px;border-radius:50%;background:var(--amarelo-escuro);
+    animation:piscar 1.2s ease-in-out infinite;
+  }
+  @keyframes piscar{50%{opacity:.25}}
+  .pix.pago{border-color:var(--gramado);background:#e8f5ec}
+  .pix.pago .pix-qr,.pix.pago .pix-copia,.pix.pago .pix-link,.pix.pago .pix-instrucao{display:none}
+  .pix.pago .pix-status{background:var(--gramado);color:#fff}
+  .pix.pago .pix-status .ponto{display:none}
+  .pix-instrucao{font-size:.8rem;color:var(--texto-suave);margin-top:4px}
+
+  /* ---------- Etapas do modal: aguardando pagamento x confirmada ---------- */
+  .modal.aguardando .modal-head{background:linear-gradient(160deg,#5a4500,#a87f00)}
+  .modal.aguardando .check{background:#fff;font-size:2rem;box-shadow:0 0 0 8px rgba(255,255,255,.2)}
+  .modal.aguardando .so-confirmada{display:none}
+  .modal.confirmada .so-aguardando{display:none}
+  .etapas{
+    display:flex;justify-content:center;gap:6px;margin-top:12px;
+    font-size:.72rem;font-weight:600;letter-spacing:.3px;
+  }
+  .etapas span{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.18)}
+  .etapas span.feita{background:var(--amarelo);color:var(--verde-escuro)}
+  .nota-recuperar{
+    font-size:.78rem;color:var(--texto-suave);text-align:center;margin-top:12px;
+  }
+  .btn-verificar{
+    width:100%;margin-top:16px;border:none;cursor:pointer;
+    font:inherit;font-weight:700;font-size:.95rem;
+    padding:14px;border-radius:14px;
+    background:var(--verde);color:#fff;
+  }
+  .btn-verificar:disabled{opacity:.7;cursor:wait}
+  .btn-link{
+    display:block;width:100%;margin-top:10px;
+    background:none;border:none;cursor:pointer;
+    font:inherit;font-size:.88rem;font-weight:600;color:var(--texto-suave);
+    text-decoration:underline;padding:8px;
+  }
+
+  .btn-sec{
+    width:100%;margin-top:18px;
+    border:2px solid var(--verde);
+    background:#fff;color:var(--verde);
+    font:inherit;font-weight:700;
+    padding:14px;border-radius:14px;cursor:pointer;
+    transition:background .2s,color .2s;
+  }
+  .btn-sec:hover{background:var(--verde);color:#fff}
+
+  /* =========================================================
+     RESPONSIVO
+     ========================================================= */
+  @media (min-width:600px){
+    .hero{padding:60px 20px 130px}
+    .infos{grid-template-columns:repeat(3,1fr)}
+    .info.social{grid-column:1 / -1}
+    .card{padding:36px 34px}
+    .grid{grid-template-columns:1fr 1fr}
+    .grid .full{grid-column:1 / -1}
+    .modal-fundo{align-items:center;padding:20px}
+    .modal{border-radius:24px}
+  }
+  @media (max-width:360px){
+    .estrela{font-size:2.2rem}
+    .info strong{font-size:1rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= CABEÇALHO ================= -->
+<header class="hero">
+  <span class="tag">⛪ Esporte · Comunhão · Solidariedade</span>
+  <span class="bola" aria-hidden="true">⚽</span>
+  <h1>Torneio de Futebol<br><span>da Igreja</span></h1>
+  <p class="sub">Venha jogar, fazer amigos e ajudar quem precisa. Garanta já a sua vaga!</p>
+</header>
+
+<section class="infos" aria-label="Informações do evento">
+  <div class="info">
+    <div class="ic">📅</div>
+    <div><small>Data</small><strong>30/01</strong></div>
+  </div>
+  <div class="info">
+    <div class="ic">⏰</div>
+    <div><small>Horário</small><strong>14h00</strong></div>
+  </div>
+  <div class="info destaque">
+    <div class="ic">💰</div>
+    <div><small>Inscrição</small><strong>R$ 25,00</strong></div>
+  </div>
+  <div class="info social">
+    <div class="ic">🥫</div>
+    <div>
+      <small>Ação Social</small>
+      <strong>Leve 1kg de alimento não perecível</strong>
+      <p>Tudo será doado para o <b>Fonte Social</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMULÁRIO ================= -->
+<main>
+  <form class="card" id="formInscricao" novalidate>
+    <h2>📝 Ficha de Inscrição</h2>
+    <p class="intro">Preencha todos os campos. Campos com <span style="color:var(--erro)">*</span> são obrigatórios.</p>
+
+    <div class="grid">
+      <div class="campo full" data-campo="nome">
+        <label for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="nome" placeholder="Ex: João da Silva" autocomplete="name" maxlength="100">
+        <span class="msg-erro">Informe seu nome e sobrenome.</span>
+      </div>
+
+      <div class="campo" data-campo="telefone">
+        <label for="telefone">Telefone / WhatsApp <span class="req">*</span></label>
+        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" inputmode="numeric" autocomplete="tel" maxlength="15">
+        <span class="msg-erro" id="erroTelefone">Informe um telefone válido com DDD.</span>
+        <span class="dica">Cada telefone só pode ser usado em uma inscrição.</span>
+      </div>
+
+      <div class="campo" data-campo="cpf">
+        <label for="cpf">CPF <span class="req">*</span></label>
+        <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14">
+        <span class="msg-erro">Informe um CPF válido.</span>
+        <span class="dica">Usado só para gerar a cobrança PIX.</span>
+      </div>
+
+      <div class="campo" data-campo="igreja">
+        <label for="igreja">Igreja / Origem <span class="req">*</span></label>
+        <select id="igreja" name="igreja">
+          <option value="">Selecione...</option>
+          <option>JP Sede</option>
+          <option>Campina Grande</option>
+          <option>Indaiatuba - SP</option>
+          <option>Vit. Santo Antão - PE</option>
+          <option>Participante da Pelada Fonte</option>
+        </select>
+        <span class="msg-erro">Selecione sua igreja ou origem.</span>
+      </div>
+
+      <div class="campo" data-campo="posicao">
+        <label for="posicao">Posição em campo <span class="req">*</span></label>
+        <select id="posicao" name="posicao">
+          <option value="">Selecione...</option>
+          <option>Goleiro</option>
+          <option>Zagueiro</option>
+          <option>Lateral</option>
+          <option>Volante</option>
+          <option>Meia</option>
+          <option>Atacante</option>
+          <option>Tanto faz / Coringa</option>
+        </select>
+        <span class="msg-erro">Selecione sua posição.</span>
+      </div>
+
+      <div class="campo" data-campo="peso">
+        <label for="peso">Peso <span class="req">*</span></label>
+        <div class="com-sufixo">
+          <input type="number" id="peso" name="peso" placeholder="Ex: 75" inputmode="decimal" min="30" max="200" step="0.1">
+          <span class="sufixo">kg</span>
+        </div>
+        <span class="msg-erro">Informe um peso entre 30 e 200 kg.</span>
+      </div>
+
+      <div class="campo" data-campo="altura">
+        <label for="altura">Altura <span class="req">*</span></label>
+        <div class="com-sufixo">
+          <input type="text" id="altura" name="altura" placeholder="Ex: 1,75 ou 175" inputmode="decimal" maxlength="6">
+          <span class="sufixo" id="sufixoAltura">m</span>
+        </div>
+        <span class="dica">Pode digitar em metros (1,75) ou centímetros (175).</span>
+        <span class="msg-erro">Informe uma altura válida (entre 1,00 m e 2,30 m).</span>
+      </div>
+
+      <div class="campo full" data-campo="nivel">
+        <span class="rotulo" id="rotuloNivel">Autoavaliação de nível <span class="req">*</span></span>
+        <div class="estrelas-box">
+          <div class="estrelas" role="radiogroup" aria-labelledby="rotuloNivel" id="estrelas">
+            <button type="button" class="estrela" role="radio" aria-checked="false" data-valor="1" aria-label="1 estrela">★</button>
+            <button type="button" class="estrela" role="radio" aria-checked="false" data-valor="2" aria-label="2 estrelas">★</button>
+            <button type="button" class="estrela" role="radio" aria-checked="false" data-valor="3" aria-label="3 estrelas">★</button>
+            <button type="button" class="estrela" role="radio" aria-checked="false" data-valor="4" aria-label="4 estrelas">★</button>
+            <button type="button" class="estrela" role="radio" aria-checked="false" data-valor="5" aria-label="5 estrelas">★</button>
+          </div>
+          <div class="nivel-texto" id="nivelTexto">Toque nas estrelas para avaliar</div>
+          <div class="legenda">
+            <span><b>1 ★</b> = Não sabe jogar muito bem</span>
+            <span><b>5 ★</b> = Muito bom</span>
+          </div>
+        </div>
+        <input type="hidden" id="nivel" name="nivel" value="">
+        <span class="msg-erro">Escolha de 1 a 5 estrelas.</span>
+      </div>
+    </div>
+
+    <!-- AVISO ANTES DO BOTÃO -->
+    <div class="aviso" role="note">
+      <div class="aviso-top">⚠️ Antes de confirmar, fique atento:</div>
+      <ul>
+        <li><span class="ic">💰</span><span>Taxa de inscrição: <strong>R$ 25,00</strong> por jogador, paga via <strong>PIX</strong> na próxima tela.</span></li>
+        <li><span class="ic">🔒</span><span><strong>A inscrição só será finalizada após o pagamento efetuado.</strong></span></li>
+        <li><span class="ic">🚫</span><span>Em caso de desistência <strong>não teremos o reembolso do valor pago</strong>.</span></li>
+        <li><span class="ic">🥫</span><span>Leve <strong>1kg de alimento não perecível</strong> no dia do torneio. Tudo será doado para o <strong>Fonte Social</strong>.</span></li>
+      </ul>
+    </div>
+
+    <button type="submit" class="btn" id="btnEnviar">
+      <span class="spinner" aria-hidden="true"></span>
+      <span class="btn-texto">Continuar para o pagamento →</span>
+    </button>
+    <div class="erro-envio" id="erroEnvio" role="alert"></div>
+  </form>
+</main>
+
+<!-- ================= CONTATO WHATSAPP ================= -->
+<section class="contato" aria-label="Contato com os organizadores">
+  <div class="contato-card">
+    <div class="ic">💬</div>
+    <div class="txt">
+      <strong>Dúvidas? Fale com os organizadores</strong>
+      <span>WhatsApp: (83) 99921-1830</span>
+    </div>
+    <a class="btn-whats link-whats" href="https://wa.me/5583999211830" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36A9.4 9.4 0 0 1 2.63 12c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.88.98 6.66 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.43 9.43m8.02-17.45A11.27 11.27 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.78 1.47h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01"/></svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+<a class="whats-flutuante link-whats" href="https://wa.me/5583999211830" target="_blank" rel="noopener" aria-label="Falar com os organizadores no WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.32l-.34-.2-3.56.93.95-3.47-.22-.36A9.4 9.4 0 0 1 2.63 12c0-5.2 4.23-9.43 9.43-9.43 2.52 0 4.88.98 6.66 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.23 9.43-9.43 9.43m8.02-17.45A11.27 11.27 0 0 0 12.05.75C5.8.75.72 5.83.72 12.08c0 2 .52 3.95 1.51 5.66L.62 23.25l5.65-1.48a11.3 11.3 0 0 0 5.78 1.47h.01c6.25 0 11.33-5.08 11.33-11.33 0-3.03-1.18-5.87-3.32-8.01"/></svg>
+</a>
+
+<footer>⚽ Torneio de Futebol da Igreja · 30/01 às 14h00 · Que Deus abençoe cada jogador!</footer>
+
+<!-- ================= MODAL DE SUCESSO ================= -->
+<div class="modal-fundo" id="modal" aria-hidden="true">
+  <div class="modal aguardando" id="modalCaixa" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+    <div class="modal-head">
+      <div class="check" id="modalIcone">⏳</div>
+      <h3 id="modalTitulo">Falta só o pagamento!</h3>
+      <p id="modalSaudacao"></p>
+      <div class="etapas" aria-hidden="true">
+        <span class="feita">1 · Dados</span>
+        <span id="etapaPag">2 · Pagamento</span>
+        <span id="etapaConf">3 · Confirmada</span>
+      </div>
+    </div>
+    <div class="modal-corpo">
+      <section class="pix" id="pixBox" hidden>
+        <h4>💠 Pague sua inscrição via PIX</h4>
+        <div class="valor">Valor: <b>R$ 25,00</b></div>
+        <p class="pix-instrucao">Escaneie o QR Code no app do seu banco ou use o PIX Copia e Cola.</p>
+        <img class="pix-qr" id="pixQr" alt="QR Code PIX para pagamento de R$ 25,00">
+        <div class="pix-copia">
+          <input type="text" id="pixCodigo" readonly aria-label="Código PIX Copia e Cola">
+          <button type="button" id="btnCopiar">Copiar</button>
+        </div>
+        <a class="pix-link" id="pixLink" href="#" target="_blank" rel="noopener">Abrir fatura do Asaas ↗</a>
+        <div class="pix-status" id="pixStatus" role="status" aria-live="polite">
+          <span class="ponto"></span><span id="pixStatusTexto">Aguardando pagamento...</span>
+        </div>
+        <button type="button" class="btn-verificar so-aguardando" id="btnVerificar">🔄 Já paguei · verificar agora</button>
+        <p class="nota-recuperar so-aguardando">Se sair desta tela, é só preencher de novo com o mesmo telefone para recuperar o seu PIX.</p>
+        <p class="nota-recuperar so-aguardando"><strong>Atenção:</strong> a inscrição só será finalizada após o pagamento efetuado. Em caso de desistência não teremos o reembolso do valor pago.</p>
+      </section>
+
+      <div class="ficha">
+        <div class="ficha-titulo" id="fichaTitulo">Dados da pré-inscrição</div>
+        <dl id="fichaDados"></dl>
+      </div>
+
+      <div class="lembretes so-confirmada">
+        <div class="lembrete data">
+          <span class="ic">📅</span>
+          <div><strong>30/01 às 14h00</strong>Chegue com antecedência para o aquecimento.</div>
+        </div>
+        <div class="lembrete pag">
+          <span class="ic">💰</span>
+          <div><strong>Pagamento: R$ 25,00</strong><span id="lembretePag">Pagamento confirmado. Obrigado!</span></div>
+        </div>
+        <div class="lembrete ali">
+          <span class="ic">🥫</span>
+          <div><strong>1kg de alimento não perecível</strong>Leve no dia do torneio. Será doado para o Fonte Social.</div>
+        </div>
+      </div>
+
+      <div class="aviso-demo" id="avisoDemo">
+        ⚙️ Modo demonstração: a <code>SCRIPT_URL</code> ainda não foi configurada, então os dados não foram salvos na planilha e nenhuma cobrança PIX foi gerada.
+      </div>
+
+      <button type="button" class="btn-sec so-confirmada" id="btnNova">Fazer nova inscrição</button>
+      <button type="button" class="btn-link so-aguardando" id="btnVoltar">← Voltar e corrigir meus dados</button>
+      <a class="whats-modal link-whats" href="https://wa.me/5583999211830" target="_blank" rel="noopener">💬 Dúvidas? Fale com os organizadores no WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ⚙️ CONFIGURAÇÃO — COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT
+   (algo como https://script.google.com/macros/s/AKfy.../exec)
+   ============================================================ */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6OyOO4Kadk3t2BARJQJ2WTybu0nZz80DsaQtulrcgurUVQwT_BOScTiI2-yYDjfKP/exec";
+/* ============================================================ */
+
+(function(){
+  const form     = document.getElementById('formInscricao');
+  const btn      = document.getElementById('btnEnviar');
+  const btnTexto = btn.querySelector('.btn-texto');
+  const erroEnvio= document.getElementById('erroEnvio');
+  const modal    = document.getElementById('modal');
+
+  const $ = id => document.getElementById(id);
+  const campo = nome => form.querySelector(`[data-campo="${nome}"]`);
+
+  /* ---------- Máscara de telefone BR ---------- */
+  const tel = $('telefone');
+  function mascaraTelefone(v){
+    v = v.replace(/\D/g,'').slice(0,11);
+    if(v.length === 0) return '';
+    if(v.length <= 2)  return `(${v}`;
+    if(v.length <= 6)  return `(${v.slice(0,2)}) ${v.slice(2)}`;
+    if(v.length <= 10) return `(${v.slice(0,2)}) ${v.slice(2,6)}-${v.slice(6)}`;
+    return `(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  }
+  const MSG_TEL_INVALIDO  = 'Informe um telefone válido com DDD.';
+  const MSG_TEL_DUPLICADO = '⚠️ Este telefone já está inscrito no torneio. Cada telefone só pode ser usado uma vez.';
+  let telefoneDuplicado = null; // dígitos do último telefone recusado pela planilha
+  tel.addEventListener('input', () => {
+    tel.value = mascaraTelefone(tel.value);
+    $('erroTelefone').textContent =
+      tel.value.replace(/\D/g,'') === telefoneDuplicado ? MSG_TEL_DUPLICADO : MSG_TEL_INVALIDO;
+  });
+
+  /* ---------- CPF: máscara e validação ---------- */
+  const cpfEl = $('cpf');
+  cpfEl.addEventListener('input', () => {
+    const v = cpfEl.value.replace(/\D/g,'').slice(0,11);
+    cpfEl.value = v
+      .replace(/^(\d{3})(\d)/, '$1.$2')
+      .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+      .replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+  });
+  function cpfValido(c){
+    c = c.replace(/\D/g,'');
+    if(!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+    for(let t = 9; t < 11; t++){
+      let soma = 0;
+      for(let i = 0; i < t; i++) soma += Number(c[i]) * (t + 1 - i);
+      if(((soma * 10) % 11) % 10 !== Number(c[t])) return false;
+    }
+    return true;
+  }
+
+  /* ---------- Altura: sufixo dinâmico ---------- */
+  const alt = $('altura');
+  alt.addEventListener('input', () => {
+    alt.value = alt.value.replace(/[^\d.,]/g,'');
+    const n = parseFloat(alt.value.replace(',','.'));
+    $('sufixoAltura').textContent = (!isNaN(n) && n >= 3) ? 'cm' : 'm';
+  });
+  function alturaEmMetros(v){
+    const n = parseFloat(String(v).replace(',','.'));
+    if(isNaN(n)) return null;
+    const m = n >= 3 ? n/100 : n;
+    return (m >= 1 && m <= 2.3) ? m : null;
+  }
+
+  /* ---------- Estrelas ---------- */
+  const estrelas = [...document.querySelectorAll('.estrela')];
+  const nivelInput = $('nivel');
+  const nivelTexto = $('nivelTexto');
+  const descricoes = {
+    1:'Não sabe jogar muito bem',
+    2:'Joga de vez em quando',
+    3:'Joga razoavelmente',
+    4:'Joga bem',
+    5:'Muito bom'
+  };
+  function pintar(n){
+    estrelas.forEach((e,i) => e.classList.toggle('ativa', i < n));
+  }
+  function selecionar(n){
+    nivelInput.value = n;
+    estrelas.forEach((e,i) => {
+      e.setAttribute('aria-checked', i+1 === n ? 'true' : 'false');
+      e.tabIndex = (i+1 === n) ? 0 : -1;
+    });
+    pintar(n);
+    const alvo = estrelas[n-1];
+    alvo.classList.remove('pulo'); void alvo.offsetWidth; alvo.classList.add('pulo');
+    nivelTexto.textContent = `${n} ${n>1?'estrelas':'estrela'} · ${descricoes[n]}`;
+    campo('nivel').classList.remove('invalido');
+  }
+  estrelas.forEach((e,i) => {
+    e.tabIndex = i === 0 ? 0 : -1;
+    e.addEventListener('click', () => selecionar(i+1));
+    e.addEventListener('mouseenter', () => pintar(i+1));
+    e.addEventListener('keydown', ev => {
+      const atual = Number(nivelInput.value) || 0;
+      if(ev.key === 'ArrowRight' || ev.key === 'ArrowUp'){ ev.preventDefault(); const n=Math.min(5,atual+1); selecionar(n); estrelas[n-1].focus(); }
+      if(ev.key === 'ArrowLeft'  || ev.key === 'ArrowDown'){ ev.preventDefault(); const n=Math.max(1,atual-1); selecionar(n); estrelas[n-1].focus(); }
+    });
+  });
+  $('estrelas').addEventListener('mouseleave', () => pintar(Number(nivelInput.value) || 0));
+
+  /* ---------- Validação ---------- */
+  const regras = {
+    nome:     () => { const v=$('nome').value.trim(); return v.length >= 5 && v.split(/\s+/).length >= 2; },
+    telefone: () => { const d=tel.value.replace(/\D/g,''); return (d.length === 10 || d.length === 11) && d !== telefoneDuplicado; },
+    cpf:      () => cpfValido(cpfEl.value),
+    igreja:   () => $('igreja').value !== '',
+    posicao:  () => $('posicao').value !== '',
+    peso:     () => { const n=parseFloat($('peso').value); return !isNaN(n) && n >= 30 && n <= 200; },
+    altura:   () => alturaEmMetros(alt.value) !== null,
+    nivel:    () => Number(nivelInput.value) >= 1
+  };
+  function validar(){
+    let primeiroInvalido = null;
+    Object.keys(regras).forEach(k => {
+      const ok = regras[k]();
+      campo(k).classList.toggle('invalido', !ok);
+      if(!ok && !primeiroInvalido) primeiroInvalido = campo(k);
+    });
+    if(primeiroInvalido){
+      primeiroInvalido.scrollIntoView({behavior:'smooth', block:'center'});
+      const foco = primeiroInvalido.querySelector('input:not([type=hidden]),select,.estrela');
+      if(foco) setTimeout(() => foco.focus({preventScroll:true}), 300);
+    }
+    return !primeiroInvalido;
+  }
+  // Remove o erro assim que o usuário corrige
+  ['nome','telefone','cpf','igreja','posicao','peso','altura'].forEach(k => {
+    const el = $(k);
+    const ev = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(ev, () => { if(campo(k).classList.contains('invalido') && regras[k]()) campo(k).classList.remove('invalido'); });
+  });
+
+  /* ---------- Envio ---------- */
+  function setEnviando(on){
+    btn.disabled = on;
+    btn.classList.toggle('enviando', on);
+    btnTexto.textContent = on ? 'Enviando...' : 'Continuar para o pagamento →';
+  }
+
+  function coletarDados(){
+    const m = alturaEmMetros(alt.value);
+    return {
+      nome:     $('nome').value.trim().replace(/\s+/g,' '),
+      telefone: tel.value,
+      cpf:      cpfEl.value.replace(/\D/g,''),
+      igreja:  $('igreja').value,
+      posicao:  $('posicao').value,
+      peso:     parseFloat($('peso').value).toFixed(1).replace('.',','),
+      altura:   m.toFixed(2).replace('.',','),
+      nivel:    Number(nivelInput.value)
+    };
+  }
+
+  const urlConfigurada = () => /^https:\/\/script\.google\.com\/.+\/exec/.test(SCRIPT_URL);
+
+  async function enviarParaPlanilha(dados){
+    // Content-Type text/plain evita o "preflight" de CORS do Apps Script.
+    const resp = await fetch(SCRIPT_URL, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(dados),
+      redirect:'follow'
+    });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    let json;
+    try { json = await resp.json(); } catch(_) { json = {status:'ok'}; }
+    if(json.status === 'duplicado'){
+      const e = new Error(json.message); e.duplicado = true; throw e;
+    }
+    if(json.status !== 'ok' && json.status !== 'pendente'){
+      const e = new Error(json.message || 'Erro ao salvar'); e.doServidor = true; throw e;
+    }
+    return json; // inclui os dados do PIX (pixImagem, pixCopiaCola, invoiceUrl, pagamentoId)
+  }
+
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    erroEnvio.classList.remove('show');
+    if(!validar()) return;
+
+    const dados = coletarDados();
+    setEnviando(true);
+    let demo = false, resp = null;
+    try{
+      if(urlConfigurada()){
+        resp = await enviarParaPlanilha(dados);
+      } else {
+        demo = true;
+        await new Promise(r => setTimeout(r, 900)); // simula envio
+      }
+      mostrarSucesso(dados, demo, resp);
+    } catch(err){
+      console.error(err);
+      if(err.duplicado){
+        telefoneDuplicado = tel.value.replace(/\D/g,'');
+        $('erroTelefone').textContent = MSG_TEL_DUPLICADO;
+        campo('telefone').classList.add('invalido');
+        campo('telefone').scrollIntoView({behavior:'smooth', block:'center'});
+        setTimeout(() => tel.focus({preventScroll:true}), 300);
+        return;
+      }
+      erroEnvio.textContent = err.doServidor
+        ? '❌ Não foi possível concluir sua inscrição: ' + err.message + ' Se o erro continuar, fale com a organização.'
+        : '❌ Não foi possível enviar sua inscrição agora. Verifique sua conexão e tente novamente. Se o erro continuar, fale com a organização.';
+      erroEnvio.classList.add('show');
+    } finally {
+      setEnviando(false);
+    }
+  });
+
+  /* ---------- Modal ---------- */
+  function esc(s){ const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
+  /* ---------- PIX: exibição e acompanhamento do pagamento ---------- */
+  const caixa = $('modalCaixa');
+  let pollTimer = null, pagamentoAtual = null, dadosAtuais = null;
+  function pararPolling(){ if(pollTimer){ clearTimeout(pollTimer); pollTimer = null; } }
+
+  // Etapa 2: pré-inscrição criada, aguardando o PIX
+  function etapaAguardando(nome, jaExistia){
+    caixa.classList.add('aguardando');
+    caixa.classList.remove('confirmada');
+    $('modalIcone').textContent = '⏳';
+    $('modalTitulo').textContent = 'Falta só o pagamento!';
+    $('modalSaudacao').textContent = jaExistia
+      ? `${nome}, encontramos sua pré-inscrição. Pague o PIX abaixo para finalizar.`
+      : `${nome}, sua inscrição só será finalizada após a confirmação do PIX.`;
+    $('etapaPag').classList.remove('feita');
+    $('etapaConf').classList.remove('feita');
+    $('fichaTitulo').textContent = 'Dados da pré-inscrição';
+    $('pixBox').classList.remove('pago');
+    $('pixStatusTexto').textContent = 'Aguardando pagamento...';
+  }
+
+  // Etapa 3: pagamento confirmado = inscrição finalizada
+  function etapaConfirmada(nome){
+    pararPolling();
+    caixa.classList.remove('aguardando');
+    caixa.classList.add('confirmada');
+    $('modalIcone').textContent = '✓';
+    $('modalTitulo').textContent = 'Inscrição Confirmada!';
+    $('modalSaudacao').textContent = `Pagamento recebido! Bem-vindo ao torneio, ${nome}! ⚽`;
+    $('etapaPag').classList.add('feita');
+    $('etapaConf').classList.add('feita');
+    $('fichaTitulo').textContent = 'Seus dados';
+    $('pixBox').classList.add('pago');
+    $('pixStatusTexto').textContent = '✅ Pagamento confirmado!';
+    $('modal').querySelector('.modal').scrollTop = 0;
+    setTimeout(() => $('btnNova').focus(), 300);
+  }
+
+  async function checarPagamento(){
+    if(!pagamentoAtual) return false;
+    try{
+      const r = await fetch(`${SCRIPT_URL}?acao=status&id=${encodeURIComponent(pagamentoAtual)}`);
+      const j = await r.json();
+      if(j.pago){ etapaConfirmada(dadosAtuais.nome.split(' ')[0]); return true; }
+    }catch(e){ console.warn('Falha ao consultar pagamento', e); }
+    return false;
+  }
+
+  function acompanharPagamento(){
+    pararPolling();
+    const inicio = Date.now();
+    const LIMITE = 15 * 60 * 1000; // consulta automática por até 15 minutos
+    const loop = async () => {
+      if(await checarPagamento()) return;
+      if(Date.now() - inicio < LIMITE){
+        pollTimer = setTimeout(loop, 5000);
+      } else {
+        $('pixStatusTexto').textContent = 'Ainda não identificamos o pagamento. Se já pagou, toque em "verificar agora".';
+      }
+    };
+    pollTimer = setTimeout(loop, 5000);
+  }
+
+  function mostrarPix(resp){
+    $('pixBox').hidden = false;
+    $('pixQr').src = 'data:image/png;base64,' + resp.pixImagem;
+    $('pixCodigo').value = resp.pixCopiaCola;
+    $('pixLink').href = resp.invoiceUrl;
+    pagamentoAtual = resp.pagamentoId;
+    acompanharPagamento();
+  }
+
+  $('btnVerificar').addEventListener('click', async () => {
+    const b = $('btnVerificar');
+    b.disabled = true; b.textContent = 'Verificando...';
+    const pago = await checarPagamento();
+    b.disabled = false; b.textContent = '🔄 Já paguei · verificar agora';
+    if(!pago) $('pixStatusTexto').textContent = 'Pagamento ainda não identificado. Pode levar alguns segundos após o PIX.';
+  });
+  $('btnCopiar').addEventListener('click', async () => {
+    const b = $('btnCopiar'), cod = $('pixCodigo');
+    try { await navigator.clipboard.writeText(cod.value); }
+    catch(_) { cod.select(); document.execCommand('copy'); }
+    b.textContent = 'Copiado!'; b.classList.add('copiado');
+    setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('copiado'); }, 2000);
+  });
+
+  function mostrarSucesso(d, demo, resp){
+    const primeiroNome = d.nome.split(' ')[0];
+    dadosAtuais = d;
+    if(demo){
+      // Sem SCRIPT_URL não há cobrança: mostra a tela final só como demonstração
+      $('pixBox').hidden = true;
+      etapaConfirmada(primeiroNome);
+    } else {
+      etapaAguardando(primeiroNome, resp.status === 'pendente');
+      mostrarPix(resp);
+    }
+    const linhas = [
+      ['Nome', esc(d.nome)],
+      ['WhatsApp', esc(d.telefone)],
+      ['Igreja / Origem', esc(d.igreja)],
+      ['Posição', esc(d.posicao)],
+      ['Peso', esc(d.peso) + ' kg'],
+      ['Altura', esc(d.altura) + ' m'],
+      ['Nível', `<span class="mini-estrelas">${'★'.repeat(d.nivel)}${'☆'.repeat(5-d.nivel)}</span><br><small style="font-weight:500;color:var(--texto-suave)">${descricoes[d.nivel]}</small>`]
+    ];
+    $('fichaDados').innerHTML = linhas.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('avisoDemo').classList.toggle('show', demo);
+    modal.classList.add('aberto');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    if(!demo) setTimeout(() => $('btnVerificar').focus({preventScroll:true}), 300);
+  }
+  function fecharModal(){
+    pararPolling();
+    pagamentoAtual = null;
+    modal.classList.remove('aberto');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  $('btnNova').addEventListener('click', () => {
+    fecharModal();
+    form.reset();
+    nivelInput.value = '';
+    estrelas.forEach(e => { e.classList.remove('ativa'); e.setAttribute('aria-checked','false'); });
+    nivelTexto.textContent = 'Toque nas estrelas para avaliar';
+    $('sufixoAltura').textContent = 'm';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  // WhatsApp dos organizadores com mensagem pronta
+  const WHATS_ORGANIZADORES = '5583999211830';
+  const msgWhats = encodeURIComponent('Olá! Tenho uma dúvida sobre o Torneio de Futebol da Igreja (30/01 às 14h).');
+  document.querySelectorAll('.link-whats').forEach(a => {
+    a.href = `https://wa.me/${WHATS_ORGANIZADORES}?text=${msgWhats}`;
+  });
+
+  // Volta ao formulário mantendo os dados (pré-inscrição continua pendente)
+  $('btnVoltar').addEventListener('click', fecharModal);
+  document.addEventListener('keydown', e => { if(e.key === 'Escape' && modal.classList.contains('aberto')) fecharModal(); });
+})();
+</script>
+</body>
+</html>
