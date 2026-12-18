@@ -145,7 +145,9 @@
     color:var(--verde-escuro);
     line-height:1.2;
   }
-  .info.destaque{border-bottom-color:var(--amarelo)}
+  .preco-goleiro{display:block;margin-top:2px;font-size:.82rem;color:var(--texto-suave)}
+  .preco-goleiro b{color:var(--verde-escuro);white-space:nowrap}
+  .info.destaque{border-bottom-color:var(--amarelo);grid-column:1 / -1}
   .info.destaque .ic{background:#fff6d6}
   .info.social{
     grid-column:1 / -1;
@@ -594,6 +596,7 @@
   @media (min-width:600px){
     .hero{padding:60px 20px 130px}
     .infos{grid-template-columns:repeat(3,1fr)}
+    .info.destaque{grid-column:auto}
     .info.social{grid-column:1 / -1}
     .card{padding:36px 34px}
     .grid{grid-template-columns:1fr 1fr}
@@ -631,7 +634,7 @@
   </div>
   <div class="info destaque">
     <div class="ic">💰</div>
-    <div><small>Inscrição</small><strong>R$ 25,00</strong></div>
+    <div><small>Inscrição</small><strong>R$ 25,00</strong><span class="preco-goleiro">🧤 Goleiro: <b>R$ 10,00</b></span></div>
   </div>
   <div class="info social">
     <div class="ic">🥫</div>
@@ -742,7 +745,7 @@
     <div class="aviso" role="note">
       <div class="aviso-top">⚠️ Antes de confirmar, fique atento:</div>
       <ul>
-        <li><span class="ic">💰</span><span>Taxa de inscrição: <strong>R$ 25,00</strong> por jogador, paga via <strong>PIX</strong> na próxima tela.</span></li>
+        <li><span class="ic">💰</span><span>Taxa de inscrição: <strong id="taxaAviso">R$ 25,00 (goleiro: R$ 10,00)</strong>, paga via <strong>PIX</strong> na próxima tela.</span></li>
         <li><span class="ic">🔒</span><span><strong>A inscrição só será finalizada após o pagamento efetuado.</strong></span></li>
         <li><span class="ic">🚫</span><span>Em caso de desistência <strong>não teremos o reembolso do valor pago</strong>.</span></li>
         <li><span class="ic">🥫</span><span>Leve <strong>1kg de alimento não perecível</strong> no dia do torneio. Tudo será doado para o <strong>Fonte Social</strong>.</span></li>
@@ -794,9 +797,9 @@
     <div class="modal-corpo">
       <section class="pix" id="pixBox" hidden>
         <h4>💠 Pague sua inscrição via PIX</h4>
-        <div class="valor">Valor: <b>R$ 25,00</b></div>
+        <div class="valor">Valor: <b class="valor-cobrado">R$ 25,00</b></div>
         <p class="pix-instrucao">Escaneie o QR Code no app do seu banco ou use o PIX Copia e Cola.</p>
-        <img class="pix-qr" id="pixQr" alt="QR Code PIX para pagamento de R$ 25,00">
+        <img class="pix-qr" id="pixQr" alt="QR Code PIX para pagamento da inscrição">
         <div class="pix-copia">
           <input type="text" id="pixCodigo" readonly aria-label="Código PIX Copia e Cola">
           <button type="button" id="btnCopiar">Copiar</button>
@@ -822,7 +825,7 @@
         </div>
         <div class="lembrete pag">
           <span class="ic">💰</span>
-          <div><strong>Pagamento: R$ 25,00</strong><span id="lembretePag">Pagamento confirmado. Obrigado!</span></div>
+          <div><strong>Pagamento: <span class="valor-cobrado">R$ 25,00</span></strong><span id="lembretePag">Pagamento confirmado. Obrigado!</span></div>
         </div>
         <div class="lembrete ali">
           <span class="ic">🥫</span>
@@ -897,6 +900,18 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6OyOO4Kadk3t2BARJQ
     }
     return true;
   }
+
+  /* ---------- Valor: goleiro paga menos (a cobrança é calculada no Apps Script) ---------- */
+  const VALOR_INSCRICAO = 25, VALOR_GOLEIRO = 10;
+  const reais = v => 'R$ ' + Number(v).toFixed(2).replace('.', ',');
+  const valorPorPosicao = p => p === 'Goleiro' ? VALOR_GOLEIRO : VALOR_INSCRICAO;
+  function atualizarTaxa(){
+    const p = $('posicao').value;
+    $('taxaAviso').textContent = p
+      ? reais(valorPorPosicao(p)) + (p === 'Goleiro' ? ' (valor para goleiro)' : '')
+      : `${reais(VALOR_INSCRICAO)} (goleiro: ${reais(VALOR_GOLEIRO)})`;
+  }
+  $('posicao').addEventListener('change', atualizarTaxa);
 
   /* ---------- Altura: sufixo dinâmico ---------- */
   const alt = $('altura');
@@ -1152,6 +1167,9 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6OyOO4Kadk3t2BARJQ
   function mostrarSucesso(d, demo, resp){
     const primeiroNome = d.nome.split(' ')[0];
     dadosAtuais = d;
+    // Mostra o valor real da cobrança devolvido pelo Asaas
+    const valor = (resp && resp.valor) || valorPorPosicao(d.posicao);
+    document.querySelectorAll('.valor-cobrado').forEach(e => { e.textContent = reais(valor); });
     if(demo){
       // Sem SCRIPT_URL não há cobrança: mostra a tela final só como demonstração
       $('pixBox').hidden = true;
@@ -1186,6 +1204,7 @@ const SCRIPT_URL = "https://script.google.com/macros/s/AKfycby6OyOO4Kadk3t2BARJQ
   $('btnNova').addEventListener('click', () => {
     fecharModal();
     form.reset();
+    atualizarTaxa();
     nivelInput.value = '';
     estrelas.forEach(e => { e.classList.remove('ativa'); e.setAttribute('aria-checked','false'); });
     nivelTexto.textContent = 'Toque nas estrelas para avaliar';
